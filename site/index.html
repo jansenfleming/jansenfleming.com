@@ -1,264 +1,136 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jansen Fleming</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jansen Fleming — Cloud Security | AWS | SysAdmin</title>
+  <meta name="description" content="Jansen Fleming: Boston-based Systems Administrator moving into cloud security. AWS, IAM, virtualization, network and endpoint security projects and writeups.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c7f55">
+  <link rel="preload" href="assets/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/mat.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="mat" aria-hidden="true"></canvas>
 
-  <header class="navbar">
-    <div class="container navbar-inner">
-      <a href="#" class="brand">Jansen Fleming</a>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#resume">Resume</a>
-        <a href="#contact">Contact</a>
+  <div class="desk">
+    <header class="site-header">
+      <a class="tape brand" href="./">JANSEN FLEMING</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#about">about</a></li>
+          <li><a href="#projects">projects</a></li>
+          <li><a href="#skills">skills</a></li>
+          <li><a href="#writeups">writeups</a></li>
+          <li><a href="#contact">contact</a></li>
+        </ul>
       </nav>
-    </div>
-  </header>
+    </header>
 
-  <section class="intro">
-    <div class="container intro-inner">
-      <div class="intro-text">
-        <p class="small">Hi, I'm</p>
-        <h1>Jansen Fleming</h1>
-        <p class="subtitle">System Administrator &middot; Cloud &middot; Cybersecurity</p>
-        <p>
-          I'm a sysadmin in Boston. This is where I share the projects I'm working on,
-          my resume, and whatever I'm learning in IT, cloud and security.
-        </p>
-        <div class="buttons">
-          <a href="#projects" class="button">See my projects</a>
-          <a href="resume.pdf" class="button button-outline">Resume</a>
-        </div>
-      </div>
-      <pre id="globe" class="globe" aria-hidden="true"></pre>
-    </div>
-  </section>
-
-  <main>
-
-    <section id="about" class="container section">
-      <h2>About me</h2>
-      <p>
-        I work as a system administrator, mostly with VMware, Windows Server, macOS,
-        networking and endpoint security. Before that I worked in IT for municipal
-        government and school systems.
-      </p>
-      <p>
-        Outside of work I like building things: cloud projects, homelab services, and
-        even a keyboard from scratch. I'm using this site to keep track of all of it.
-      </p>
-    </section>
-
-    <section id="projects" class="container section">
-      <h2>Projects</h2>
-      <div class="project-grid">
-
-        <!-- copy one of these boxes to add a project -->
-        <div class="project">
-          <span class="label">In progress</span>
-          <h3>jansenfleming.com</h3>
-          <p>This website. Hosted on AWS S3 and CloudFront, with DNS on Cloudflare and automatic deploys from GitHub.</p>
-          <a href="#">View on GitHub</a>
-        </div>
-
-        <div class="project">
-          <span class="label label-live">Running</span>
-          <h3>Minecraft server</h3>
-          <p>A self-hosted server I run for friends, with crossplay support and regular backups.</p>
-        </div>
-
-      </div>
-    </section>
-
-    <section id="resume" class="container section">
-      <h2>Resume</h2>
-      <div class="resume-grid">
-        <div>
-          <h3>Experience</h3>
-          <div class="job">
-            <strong>System Administrator</strong> &mdash; HYCU
-            <span class="date">2026 &ndash; Present</span>
-          </div>
-          <div class="job">
-            <strong>System Administrator</strong> &mdash; Pentera, Burlington, MA
-          </div>
-          <div class="job">
-            <strong>IT Support</strong> &mdash; Municipal government &amp; school systems
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="paper hero__sheet">
+          <p class="hero__prompt">$ whoami</p>
+          <h1 id="hero-title">Jansen Fleming</h1>
+          <p class="hero__title">Cloud Security | AWS | SysAdmin</p>
+          <p class="hero__intro">Systems Administrator with 2+ years building, automating and securing infrastructure, including time at offensive-security company Pentera. Hands-on with AWS, Azure and GCP, identity and access, VMware, Linux and Windows Server. Now moving into cloud security.</p>
+          <div class="actions">
+            <a class="btn btn--solid" href="#projects">Projects</a>
+            <a class="btn btn--line" href="#contact">Contact</a>
           </div>
         </div>
-        <div>
-          <h3>Certifications</h3>
-          <ul>
-            <li>CompTIA A+</li>
-            <li>CompTIA Network+</li>
-            <li>AWS Cloud Practitioner Essentials</li>
+
+        <aside class="note" id="about" aria-labelledby="about-title">
+          <h2 id="about-title">about me —</h2>
+          <p>Boston, MA. System Administrator at HYCU, running IT and network security for the Boston office.</p>
+          <p>Before that: Pentera, an automated penetration-testing company, and the Town of Duxbury.</p>
+          <p>Now: cloud security.<br>Next: red team.</p>
+        </aside>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-title">
+        <h2 class="desk-label" id="projects-title">projects ↓</h2>
+        <ol class="cards">
+          <li class="paper card">
+            <p class="card__meta">#001 · this site</p>
+            <h3>jansenfleming.com</h3>
+            <p>Private S3 + CloudFront (OAC), Terraform, GitHub Actions with OIDC (no access keys), Gitleaks secret scanning.</p>
+            <ul class="tags" aria-label="Tech">
+              <li>s3</li><li>cloudfront</li><li>terraform</li><li>oidc</li><li>gitleaks</li>
+            </ul>
+            <a href="writeups/secure-static-site.html">Read writeup →</a>
+          </li>
+          <li class="paper card">
+            <p class="card__meta">#002 · pentera</p>
+            <h3>Endpoint compliance automation</h3>
+            <p>Weekly automated check that verifies every device reports to MDM and EDR, then sends users Slack instructions to fix gaps. Replaced manual audits.</p>
+            <ul class="tags" aria-label="Tech"><li>python</li><li>bash</li><li>mdm</li><li>edr</li><li>slack</li></ul>
+            <a href="#">Read writeup →</a>
+          </li>
+          <li class="paper card">
+            <p class="card__meta">#003 · pentera</p>
+            <h3>Threat-intel firewall blocking</h3>
+            <p>Integrated MISP threat-intelligence feeds with the corporate firewall to automatically block known malicious IP addresses.</p>
+            <ul class="tags" aria-label="Tech"><li>misp</li><li>firewall</li><li>ip blocklisting</li></ul>
+            <a href="#">Read writeup →</a>
+          </li>
+          <li class="paper card">
+            <p class="card__meta">#004 · homelab</p>
+            <h3>Self-hosted Linux server</h3>
+            <p>Internet-facing Ubuntu server using NAT rules and secure tunneling, so remote users connect without exposing the home network. Scheduled backups with tested restores.</p>
+            <ul class="tags" aria-label="Tech"><li>ubuntu</li><li>nat</li><li>tunneling</li><li>backups</li></ul>
+            <a href="#">Read writeup →</a>
+          </li>
+        </ol>
+      </section>
+
+      <div class="split section">
+        <section class="section" id="skills" aria-labelledby="skills-title">
+          <h2 class="desk-label" id="skills-title">skills &amp; certs</h2>
+          <ul class="tapes" aria-label="Skills">
+            <li>AWS</li><li>Azure</li><li>GCP</li><li>IAM</li><li>Entra ID / SSO</li><li>Terraform</li><li>GitHub Actions</li><li>Linux</li><li>Windows Server</li><li>VMware vSphere</li><li>VLANs &amp; TCP/IP</li><li>MISP</li><li>EDR / MDM</li><li>Python</li><li>Bash</li>
           </ul>
-          <h3>Education</h3>
+          <h3 class="certs-label on-mat">certs</h3>
+          <ul class="tapes" aria-label="Certifications">
+            <li class="cert">CompTIA Network+</li><li class="cert">CompTIA A+</li><li class="cert">TestOut PC Pro</li><li class="cert cert--training">AWS Cloud Practitioner Essentials (training)</li>
+          </ul>
+        </section>
+
+        <section class="section" id="writeups" aria-labelledby="writeups-title">
+          <h2 class="desk-label" id="writeups-title">writeups</h2>
+          <div class="paper receipt">
+            <p class="receipt__head" aria-hidden="true">*** WRITEUPS ***</p>
+            <ol>
+              <li><a href="writeups/secure-static-site.html"><span>Removing every access key from my CI pipeline</span><time datetime="2026-11-20">11.20</time></a></li>
+              <li><a href="#"><span>Private S3 behind CloudFront with OAC</span><time datetime="2026-10-02">10.02</time></a></li>
+              <li><a href="#"><span>Catching secrets before they ship with Gitleaks</span><time datetime="2026-09-14">09.14</time></a></li>
+            </ol>
+          </div>
+        </section>
+      </div>
+
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <h2 class="desk-label" id="contact-title">contact</h2>
+        <div class="paper business-card">
+          <div>
+            <p class="business-card__name">Jansen Fleming</p>
+            <p class="business-card__role">Cloud Security | AWS | SysAdmin · Boston, MA</p>
+          </div>
           <ul>
-            <li>MTTI</li>
+            <li><a href="mailto:jansenfleming@gmail.com">jansenfleming@gmail.com</a></li>
+            <li><a href="https://github.com/jansenfleming" rel="me noopener">github.com/jansenfleming</a></li>
+            <li><a href="https://www.linkedin.com/in/jansen-fleming" rel="me noopener">linkedin.com/in/jansen-fleming</a></li>
           </ul>
         </div>
-      </div>
-      <a href="resume.pdf" class="button">Download resume (PDF)</a>
-    </section>
+      </section>
+    </main>
 
-    <section id="contact" class="container section">
-      <h2>Contact</h2>
-      <p>Want to talk about a project or an opportunity? Reach out.</p>
-      <!-- replace with your real links -->
-      <div class="contact-links">
-        <a href=jansenfleming@gmail.com>Email</a>
-        <a href="https://github.com/jansenfleming">GitHub</a>
-        <a href="https://www.linkedin.com/in/jansen-fleming-b616a9192/">LinkedIn</a>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      &copy; 2026 Jansen Fleming
-    </div>
-  </footer>
-
-<script>
-  (function () {
-    // World map: 72 cols x 36 rows, 5 degrees per cell. 1 = land, 0 = ocean.
-    var MAP = [
-      "000000000000000000000000000000000000000000000000000000000000000000000000",
-      "000000000000000000000000000000000000000000000000000000000000000000000000",
-      "000000000000111111111111111111111000000100000000001111110000000000000000",
-      "000111111001111111111110011111111000000011100000111111111111111111111111",
-      "000111111111111111111111101111111100001111111111111111111111111111111111",
-      "000111111111111110001111001100000000011111111111111111111111111111111100",
-      "000011111111111110001111100000000001011110111111111111111111111100111000",
-      "000000000011111111111111110000000011111111111111111111111111111100010000",
-      "000000000001111111111111100000000001111111111111111111111111111110000000",
-      "000000000001111111111110000000000011111111111110111111111111110011000000",
-      "000000000001111111111100000000000011001111111111111111111111011110000000",
-      "000000000000111111111000000000000011111111111111111111111111101000000000",
-      "000000000000011111010000000000000111111111111110111111111111100000000000",
-      "000000000000001110011000000000001111111111111111011111111110000000000000",
-      "000000000000000111100100000000001111111111111110001110011100100000000000",
-      "000000000000000000110111100000001111111111111100000100011100110000000000",
-      "000000000000000000001111110000000111111111111000000100001000010000000000",
-      "000000000000000000001111111000000000011111111000000000011111000000000000",
-      "000000000000000000001111111111000000001111110000000000001111110011100000",
-      "000000000000000000001111111111000000001111110000000000000111000011100000",
-      "000000000000000000001111111110000000001111110100000000000000001100000000",
-      "000000000000000000000111111110000000001111110100000000000000111111000000",
-      "000000000000000000000011111100000000001111100100000000000011111111100000",
-      "000000000000000000000011111000000000000111100000000000000011111111100000",
-      "000000000000000000000111110000000000000111000000000000000001110011000000",
-      "000000000000000000000111100000000000000000000000000000000000000011000010",
-      "000000000000000000000111000000000000000000000000000000000000000001000110",
-      "000000000000000000000111000000000000000000000000000000000000000000000100",
-      "000000000000000000000110000000000000000000000000000000000000000000000000",
-      "000000000000000000000000000000000000000000000000000000000000000000000000",
-      "000000000000000000000000000000000000000000000000000000000000000000000000",
-      "000000000000000000000000000000000000000000000000000000000000000000000000",
-      "000000000000000000000000000000000000000000000000000000000000000000000000",
-      "111111111110001111111110000000111111111111111111111111111111111111111111",
-      "111111111111111111111111111111111111111111111111111111111111111111111111",
-      "111111111111111111111111111111111111111111111111111111111111111111111111"
-    ];
-
-    var COLS = 64, ROWS = 38;              // size of the ASCII canvas
-    var R = COLS / 2 - 1;                  // radius in character columns
-    var ASPECT = 0.6;                      // character width / line height
-    var TILT = 16 * Math.PI / 180;         // tilt the north pole toward the viewer
-    var LAND = "-=+*#%@";                  // dark -> bright
-    var SEA  = " .:";
-    var LIGHT = norm([-0.55, -0.45, 0.7]); // light direction (x, y-down, z-toward-viewer)
-    var SPEED = 2 * Math.PI / 24;          // one full 360° turn every 24 seconds
-
-    var el = document.getElementById("globe");
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    function norm(v) {
-      var m = Math.hypot(v[0], v[1], v[2]);
-      return [v[0] / m, v[1] / m, v[2] / m];
-    }
-
-    function isLand(lat, lon) {
-      var r = Math.floor((90 - lat) / 5);
-      var c = Math.floor((((lon + 180) % 360) + 360) % 360 / 5);
-      if (r < 0) r = 0; if (r > 35) r = 35;
-      return MAP[r].charAt(c) === "1";
-    }
-
-    function render(angle) {
-      var cosT = Math.cos(TILT), sinT = Math.sin(TILT);
-      var html = "", run = "", runLand = null;
-
-      function flush() {
-        if (!run) return;
-        html += runLand ? '<span class="land">' + run + "</span>" : run;
-        run = "";
-      }
-
-      for (var j = 0; j < ROWS; j++) {
-        for (var i = 0; i < COLS; i++) {
-          var x = (i - COLS / 2 + 0.5) / R;
-          var y = (j - ROWS / 2 + 0.5) / (R * ASPECT);
-          var d = x * x + y * y;
-          var ch, land = false;
-
-          if (d > 1) {
-            // faint atmosphere ring just outside the sphere
-            ch = " ";
-          } else {
-            var z = Math.sqrt(1 - d);
-            // tilt the sphere toward the viewer around the X axis
-            var y2 = y * cosT - z * sinT;
-            var z2 = y * sinT + z * cosT;
-            var lat = Math.asin(-y2) * 180 / Math.PI;
-            var lon = (Math.atan2(x, z2) + angle) * 180 / Math.PI;
-            lon = ((lon + 180) % 360 + 360) % 360 - 180;
-
-            var b = x * LIGHT[0] + y * LIGHT[1] + z * LIGHT[2];
-            b = Math.max(0, Math.min(0.999, b * 0.9 + 0.12));
-
-            land = isLand(lat, lon);
-            if (land) {
-              ch = LAND.charAt(Math.min(LAND.length - 1, Math.floor(b * LAND.length)));
-            } else {
-              // graticule lines every 30°
-              var gLon = Math.abs(((lon % 30) + 30) % 30 - 15) > 13.6;
-              var gLat = Math.abs(((lat % 30) + 30) % 30 - 15) > 14.2;
-              ch = (gLon || gLat) && b > 0.15 ? "·" : SEA.charAt(Math.min(SEA.length - 1, Math.floor(b * SEA.length)));
-            }
-          }
-
-          if (land !== runLand) { flush(); runLand = land; }
-          run += ch;
-        }
-        run += "\n";
-      }
-      flush();
-      el.innerHTML = html;
-    }
-
-    var start = null, last = 0;
-    function tick(t) {
-      if (start === null) start = t;
-      if (t - last > 33) {               // ~30 fps is plenty for ASCII
-        last = t;
-        var speed = reduce ? SPEED / 4 : SPEED;
-        render(((t - start) / 1000) * speed);
-      }
-      requestAnimationFrame(tick);
-    }
-    render(0);
-    requestAnimationFrame(tick);
-
-  })();
-  </script>
-
+    <footer class="site-footer on-mat">
+      <span>© 2026 Jansen Fleming</span>
+      <span>static files · s3 + cloudfront · no cookies</span>
+    </footer>
+  </div>
 </body>
 </html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Building jansenfleming.com securely — Jansen Fleming</title>
+  <meta name="description" content="How this site is hosted: private S3, CloudFront with OAC, Terraform, GitHub Actions with OIDC and Gitleaks.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c7f55">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/mat.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="mat" aria-hidden="true"></canvas>
+
+  <div class="desk">
+    <header class="site-header">
+      <a class="tape brand" href="../">JANSEN FLEMING</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="../#about">about</a></li>
+          <li><a href="../#projects">projects</a></li>
+          <li><a href="../#skills">skills</a></li>
+          <li><a href="../#writeups" aria-current="page">writeups</a></li>
+          <li><a href="../#contact">contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="paper article">
+        <a class="back mono" href="../#writeups">← all writeups</a>
+        <h1>Building this site with no long-lived keys</h1>
+        <p class="article__meta">
+          <time datetime="2026-11-20">2026-11-20</time>
+          <span>6 min read</span>
+          <span>s3 · cloudfront · terraform · oidc · gitleaks</span>
+        </p>
+
+        <p>[Intro: what you set out to build and the constraints you gave yourself.]</p>
+
+        <h2>Architecture</h2>
+        <ul>
+          <li>Private S3 bucket. Public access is blocked; only CloudFront can read it.</li>
+          <li>CloudFront with Origin Access Control in front of the bucket.</li>
+          <li>All infrastructure defined in Terraform.</li>
+          <li>GitHub Actions deploys by assuming an IAM role through OIDC. No access keys are stored anywhere.</li>
+          <li>Gitleaks scans every push for committed secrets.</li>
+        </ul>
+
+        <h2>The OIDC trust policy</h2>
+        <p>[Explain how the role is scoped to this repository and branch.]</p>
+<pre><code>"Condition": {
+  "StringEquals": {
+    "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+  },
+  "StringLike": {
+    "token.actions.githubusercontent.com:sub": "repo:OWNER/REPO:ref:refs/heads/main"
+  }
+}</code></pre>
+
+        <h2>What I'd do differently</h2>
+        <p>[Lessons learned.]</p>
+      </article>
+    </main>
+
+    <footer class="site-footer on-mat">
+      <span>© 2026 Jansen Fleming</span>
+      <span>static files · s3 + cloudfront · no cookies</span>
+    </footer>
+  </div>
+</body>
+</html>
