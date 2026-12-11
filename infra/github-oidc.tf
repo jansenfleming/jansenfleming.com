@@ -1,8 +1,14 @@
 # ---------------------------------------------------------------
 # GitHub Actions deploys with short-lived OIDC credentials.
 # No AWS access keys are ever stored in GitHub.
-# These are NEW resources (not imported).
 # ---------------------------------------------------------------
+
+# GitHub "immutable subject" format: owner and repo are pinned by
+# numeric ID, so a renamed or re-registered repo with the same name
+# can never match this trust policy.
+locals {
+  github_oidc_sub = "repo:jansenfleming@146773636/jansenfleming.com@1487690743:ref:refs/heads/main"
+}
 
 resource "aws_iam_openid_connect_provider" "github" {
   url            = "https://token.actions.githubusercontent.com"
@@ -22,7 +28,7 @@ resource "aws_iam_role" "github_deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = local.github_oidc_sub
         }
       }
     }]

@@ -230,3 +230,46 @@ a:hover { text-decoration-thickness: 2px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Merch page ---------- */
+/* A white sheet in the middle of the mat. It stays white in dark mode
+   too, so the theme colours are re-set to their light values inside it. */
+.shop {
+  --paper: #ffffff; --paper-tab: #f6f3ea;
+  --ink: #1c2420; --ink-2: #3b4641; --ink-3: #56615b;
+  --accent: #0a5c3e; --rule: #b8b2a2;
+  --btn-bg: #1c2420; --btn-ink: #ffffff; --focus: #1c2420;
+  max-width: 1040px; margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px);
+  transform: rotate(-0.2deg);
+}
+.shop__head { text-align: center; margin-bottom: clamp(28px, 5vw, 44px); }
+.shop__prompt { font: 400 0.8125rem var(--font-mono); color: var(--ink-3); margin-bottom: 10px; }
+.shop h1 { font-size: clamp(2.25rem, 6vw, 3.25rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 14px; }
+.shop__intro { color: var(--ink-2); max-width: 34em; margin: 0 auto; }
+
+.products { display: grid; gap: var(--gap); }
+.product { display: flex; flex-direction: column; border: 1.5px solid var(--rule); background: var(--paper); }
+/* Placeholder until there are product photos: swap the div for an img */
+.product__img {
+  aspect-ratio: 1 / 1; display: grid; place-items: center;
+  background: var(--paper-tab); border-bottom: 1.5px dashed var(--rule);
+  font: 400 1.0625rem var(--font-hand); color: var(--ink-3);
+}
+img.product__img { width: 100%; height: auto; object-fit: cover; }
+.product__body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.product__meta { font: 400 0.75rem var(--font-mono); color: var(--accent); }
+.product h2 { font-size: 1.1875rem; }
+.product__price {
+  align-self: flex-start; margin-top: auto; padding: 4px 12px;
+  background: var(--tape); color: var(--tape-ink);
+  font: 400 0.8125rem var(--font-mono); transform: rotate(-1deg);
+}
+
+@media (min-width: 560px) {
+  .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
