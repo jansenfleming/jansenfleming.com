@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crossplay Minecraft server, secured — Jansen Fleming</title>
+  <meta name="description" content="A self-hosted PaperMC server with Geyser, Floodgate and ViaVersion for Java and Bedrock crossplay, with minimal open ports, tunneling, secret handling and backups.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0c7f55">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/mat.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="mat" aria-hidden="true"></canvas>
+
+  <div class="desk">
+    <header class="site-header">
+      <a class="tape brand" href="../">JANSEN FLEMING</a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="../">home</a></li>
+          <li><a href="../about.html">about</a></li>
+          <li><a href="../contact.html">contact</a></li>
+          <li><a href="../merch.html">merch</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="paper article">
+        <a class="back mono" href="../#projects">← all projects</a>
+        <h1>A crossplay Minecraft server that doesn't open my home network</h1>
+        <p class="article__meta">
+          <time datetime="2026-12-14">2026-12-14</time>
+          <span>5 min read</span>
+          <span>ubuntu · papermc · geyser · floodgate · ufw · tunneling</span>
+        </p>
+
+        <p class="mono"><a href="https://github.com/jansenfleming/Minecraft-Server-Cross-Platform" rel="noopener">Code and setup guide on GitHub →</a></p>
+
+        <p>My friends play Minecraft on different devices: some on Java Edition on PC, some on Bedrock on phones and consoles. Normally those two can't play together. I built one self-hosted server they can all join, and treated it as a small exercise in running an internet-facing service safely from home.</p>
+
+        <h2>The stack</h2>
+        <ul>
+          <li><strong>Ubuntu Server</strong> on a spare machine, running Java 25 (required from Minecraft 26.1 onward).</li>
+          <li><strong>PaperMC</strong>, a performance-focused server built on the Java Edition server, with tuned G1 garbage-collector flags.</li>
+          <li><strong>Geyser</strong> translates the Bedrock protocol so Bedrock players can join a Java server.</li>
+          <li><strong>Floodgate</strong> lets Bedrock players in without a Java account, by trusting identities that Geyser signs.</li>
+          <li><strong>ViaVersion</strong> lets Java players on newer client versions connect.</li>
+          <li><strong>screen</strong> keeps the server running after my SSH session ends.</li>
+        </ul>
+
+        <h2>Security decisions</h2>
+
+        <h3>1. Expose two ports, nothing else</h3>
+        <p>The server needs exactly two listeners: <code>25565/tcp</code> for Java and <code>19132/udp</code> for Bedrock. Those are the only ports opened for the game, on the host firewall and in the tunnel.</p>
+<pre><code>sudo ufw allow 25565/tcp
+sudo ufw allow 19132/udp</code></pre>
+        <p>Why it matters: every open port is attack surface. Knowing exactly which ports a service needs, and which protocol, is the same thinking as writing a tight AWS security group.</p>
+
+        <h3>2. Tunneling instead of port forwarding</h3>
+        <p>The usual way to host from home is forwarding ports on the router to the server. That publishes my home IP and lets anyone on the internet hit my network directly. Instead I use a tunneling service (playit.gg): the server makes an <em>outbound</em> connection to the tunnel provider, and players connect to the provider's public address. One tunnel for Java (TCP), one for Bedrock (UDP).</p>
+        <ul>
+          <li>No inbound holes in the home router.</li>
+          <li>My home IP isn't handed out to players.</li>
+          <li>Trade-off: I'm trusting a third party with the traffic path, and I depend on their uptime.</li>
+        </ul>
+        <p>It's the same pattern as reaching private cloud instances through an outbound agent instead of a public IP.</p>
+
+        <h3>3. Treat the Floodgate key as a credential</h3>
+        <p>Floodgate uses a private key, <code>key.pem</code>, to verify that Bedrock player identities really came from my Geyser instance. Anyone who has that key can forge those identities and skip authentication, for example joining as an admin. So it's handled like any other secret: never shared, never committed, and only copied between the two plugin folders on the server itself when Geyser needs it.</p>
+
+        <h3>4. Keep secrets and state out of git</h3>
+        <p>The setup guide lives in a GitHub repo. If the server folder is ever pushed, a <code>.gitignore</code> keeps out the key, the worlds, logs and downloaded jars:</p>
+<pre><code>*.pem
+world*/
+logs/
+cache/
+*.jar</code></pre>
+        <p>This is the same habit that runs Gitleaks on this website's pipeline: assume a secret will eventually get pushed by accident, and block it before it does.</p>
+
+        <h3>5. Back up before every change</h3>
+        <p>Paper can't safely downgrade a world after an upgrade, so every update starts with stopping the server and taking a dated archive, kept in two places:</p>
+<pre><code>tar -czvf mc-backup-$(date +%F).tar.gz papermc-server/</code></pre>
+
+        <h2>What I'd harden next</h2>
+        <ul>
+          <li>Run the server as a dedicated, non-root user, managed by a systemd service instead of <code>screen</code>, so it restarts on boot and crashes.</li>
+          <li>Automate backups on a schedule and practise restoring them.</li>
+          <li>SSH with keys only, password login off.</li>
+          <li>Turn on an allowlist so only invited players can join.</li>
+        </ul>
+
+        <p>The full step-by-step setup guide is on GitHub: <a href="https://github.com/jansenfleming/Minecraft-Server-Cross-Platform" rel="noopener">jansenfleming/Minecraft-Server-Cross-Platform</a>.</p>
+      </article>
+    </main>
+
+    <footer class="site-footer on-mat">
+      <span>© 2026 Jansen Fleming</span>
+      <span>static files · s3 + cloudfront · no cookies</span>
+    </footer>
+  </div>
+</body>
+</html>
